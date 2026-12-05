@@ -1,5 +1,4 @@
 const express = require('express');
-
 const router = express.Router();
 
 const {
@@ -10,14 +9,16 @@ const {
     deleteStudent
 } = require('../controllers/studentController');
 
-router.post('/', addStudent);
+const {
+    authMiddleware,
+    adminMiddleware
+} = require('../middleware/authMiddleware');
 
-router.get('/', getAllStudents);
+router.post('/', authMiddleware, adminMiddleware, addStudent);
+router.put('/:id', authMiddleware, adminMiddleware, updateStudent);
+router.delete('/:id', authMiddleware, adminMiddleware, deleteStudent);
 
-router.get('/:id', getStudentById);
-
-router.put('/:id', updateStudent);
-
-router.delete('/:id', deleteStudent);
+router.get('/', authMiddleware, getAllStudents);
+router.get('/:id', authMiddleware, getStudentById);
 
 module.exports = router;

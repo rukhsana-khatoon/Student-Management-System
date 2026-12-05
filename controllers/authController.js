@@ -2,10 +2,9 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// USER REGISTRATION
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -27,10 +26,10 @@ const registerUser = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role: role === "admin" ? "admin" : "user"
+      role: "user"
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Registration successful",
       user: {
         id: user._id,
@@ -41,11 +40,14 @@ const registerUser = async (req, res) => {
     });
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Registration Error:", error);
+
+    return res.status(500).json({
+      message: error.message
+    });
   }
 };
 
-// USER LOGIN
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -75,6 +77,10 @@ const loginUser = async (req, res) => {
       });
     }
 
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is missing in .env file");
+    }
+
     const token = jwt.sign(
       {
         id: user._id,
@@ -84,7 +90,7 @@ const loginUser = async (req, res) => {
       { expiresIn: "1d" }
     );
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Login successful",
       token,
       user: {
@@ -96,7 +102,11 @@ const loginUser = async (req, res) => {
     });
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Login Error:", error);
+
+    return res.status(500).json({
+      message: error.message
+    });
   }
 };
 

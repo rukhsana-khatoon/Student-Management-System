@@ -1,6 +1,5 @@
 const Student = require('../models/Student');
 
-// Add Student
 const addStudent = async (req, res) => {
     try {
         const student = await Student.create(req.body);
@@ -10,7 +9,6 @@ const addStudent = async (req, res) => {
     }
 };
 
-// Get All Students
 const getAllStudents = async (req, res) => {
     try {
         const students = await Student.find();
@@ -20,7 +18,6 @@ const getAllStudents = async (req, res) => {
     }
 };
 
-// Get Student By ID
 const getStudentById = async (req, res) => {
     try {
         const student = await Student.findById(req.params.id);
@@ -35,7 +32,6 @@ const getStudentById = async (req, res) => {
     }
 };
 
-// Update Student
 const updateStudent = async (req, res) => {
     try {
         const student = await Student.findByIdAndUpdate(
@@ -54,7 +50,6 @@ const updateStudent = async (req, res) => {
     }
 };
 
-// Delete Student
 const deleteStudent = async (req, res) => {
     try {
         const student = await Student.findByIdAndDelete(req.params.id);
